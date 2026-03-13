@@ -1,4 +1,3 @@
-# 有注意力机制模型，没有验证损失,曲线,平移，缩放，噪声最优
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
@@ -321,7 +320,7 @@ def Data_prepared(n_classes, k, RANDOM_SEED):
     return max_value, min_value
 
 
-def TrainDataset_prepared(n_classes, k, RANDOM_SEED):  # 对数据集进行归一化处理，调整数据维度
+def TrainDataset_prepared(n_classes, k, RANDOM_SEED):  
     X_train, X_val, X_test, value_Y_train, value_Y_val, value_Y_test = TrainDatasetKShotRound(n_classes, k, RANDOM_SEED)
     max_value, min_value = Data_prepared(n_classes, k, RANDOM_SEED)
 
@@ -383,8 +382,8 @@ class Config:
             log_interval: int = 10,
             n_classes: int = 10,
             k_shot: int = 10,
-            save_path_encoder: str = 'model_weight/Encoder_1_3_n_classes_10.pth',  # train seed, sample seed
-            save_path_classifier: str = 'model_weight/Classifier_1_3_n_classes_10.pth',
+            save_path_encoder: str = 'model_weight/Encoder_1_1_n_classes_10.pth',  # train seed, sample seed
+            save_path_classifier: str = 'model_weight/Classifier_1_1_n_classes_10.pth',
     ):
         self.batch_size = batch_size
         self.val_batch_size = val_batch_size
@@ -428,4 +427,5 @@ def main():
 
 
 if __name__ == '__main__':
+
     main()
