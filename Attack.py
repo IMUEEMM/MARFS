@@ -16,8 +16,8 @@ os.environ["GIT_PYTHON_REFRESH"] = "quiet"
 import foolbox as fb
 from foolbox.criteria import TargetedMisclassification
 
-encoder = torch.load('model_weight/Encoder_1_5_n_classes_15.pth')  # 特征提取模型
-classifier = torch.load('model_weight/Classifier_1_5_n_classes_15.pth')  # 分类模型
+encoder = torch.load('model_weight/Encoder_1_1_n_classes_15.pth')  
+classifier = torch.load('model_weight/Classifier_1_1_n_classes_15.pth')  
 
 
 def Data_prepared(n_classes, k, RANDOM_SEED):
@@ -57,12 +57,12 @@ test_dataloader = DataLoader(test_dataset, batch_size=16, shuffle=True)
 class CVCNN(nn.Module):
     def __init__(self, encoder, classifier):
         super(CVCNN, self).__init__()
-        self.encoder = encoder  # 特征提取器
-        self.classifier = classifier  # 特征分类器
+        self.encoder = encoder  
+        self.classifier = classifier  
 
     def forward(self, data):
         features = self.encoder(data)
-        output = F.log_softmax(self.classifier(features), dim=1)  # 输出对数概率
+        output = F.log_softmax(self.classifier(features), dim=1)  
         return output
 
 
@@ -76,14 +76,14 @@ for data, target in test_dataloader:
     target = target.cuda()
     target = target.long()
     output = model(data)
-    pred = output.argmax(dim=1, keepdim=True)  # 取预测类别
+    pred = output.argmax(dim=1, keepdim=True) 
     # print(target[0:2], pred)
     correct += pred.eq(target.view_as(pred)).sum().item()
 
-    all_preds.extend(pred.cpu().numpy().flatten())  # 保存预测
-    all_targets.extend(target.cpu().numpy().flatten())  # 保存标签
+    all_preds.extend(pred.cpu().numpy().flatten())  
+    all_targets.extend(target.cpu().numpy().flatten()) 
 
-print(f"Test Accuracy: {correct / len(test_dataloader.dataset):.4f}")  # 打印模型的原始准确率
+print(f"Test Accuracy: {correct / len(test_dataloader.dataset):.4f}") 
 
 
 cm = confusion_matrix(all_targets, all_preds)
@@ -120,7 +120,8 @@ for data, target in test_dataloader:
     # print(fb.utils.accuracy(fmodel, data, target))
     # print(fb.utils.accuracy(fmodel, raw, target))
 
-print(correct)  # 打印不同扰动强度下的正确分类样本数量
-# print([i/len(test_dataloader.dataset) for i in correct])   # 打印不同扰动强度下的模型准确率
+print(correct)  
+# print([i/len(test_dataloader.dataset) for i in correct])   # 
 accuracies = [i / len(test_dataloader.dataset) for i in correct]
+
 print('Robust Accuracies:', accuracies)
