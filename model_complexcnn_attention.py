@@ -1,4 +1,3 @@
-# GCNET+自注意力256
 import torch
 from torch import nn
 import torch.nn.functional as F
@@ -58,7 +57,7 @@ class Encoder(nn.Module):  # 编码器
 
         encoder_embedding_dim = 128
         nhead = 2  # 关注头的数量（必须是 encoder_embedding_dim 的除数）
-        dim_feedforward = 256  # 前馈网络模型的维度
+        dim_feedforward = 256 
         num_encoder_layers = 1  # Or 2, start with a small number
         dropout_transformer = 0.1
 
@@ -226,7 +225,7 @@ if __name__ == "__main__":
     decoder = Decoder()
     classifier = Classifier()
 
-    input = torch.randn((10, 2, 4800))  # 将输入的 1024 维向量映射到 10 维输出。
+    input = torch.randn((10, 2, 4800))  
 
     features = coder(input)
     re_input = decoder(features)
